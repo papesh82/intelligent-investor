@@ -1,32 +1,64 @@
-name: Build and Push Backend Docker Image
+name: Build, Test and Push Backend
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
-  build-and-push:
+  build-test-push:
+
     runs-on: ubuntu-latest
 
     steps:
-      # 1️⃣ Get the code
-      - name: Checkout repository
+
+      # Step 1
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      # 2️⃣ Login to Docker Hub
+      # Step 2
+      - name: Setup Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      # Step 3
+      - name: Cache node_modules
+        uses: actions/cache@v4
+        with:
+          path: backend/node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('backend/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+
+      # Step 4
+      - name: Install dependencies
+        run: cd backend && npm ci
+
+      # Step 5
+      - name: Run unit tests
+        run: cd backend && npm run test:unit
+
+      # Step 6
+      - name: Run integration tests
+        run: cd backend && npm run test:integration
+
+      # Step 7
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # 3️⃣ Build image
+      # Step 8
       - name: Build Docker image
         run: |
-          docker build -t pinhami/ii-backend:latest ./backend
+          docker build \
+          -t ${{ secrets.DOCKERHUB_USERNAME }}/ii-backend:latest \
+          -t ${{ secrets.DOCKERHUB_USERNAME }}/ii-backend:${{ github.sha }} \
+          ./backend
 
-      # 4️⃣ Push image
+      # Step 9
       - name: Push Docker image
         run: |
-          docker push pinhami/ii-backend:latest
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/ii-backend:latest
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/ii-backend:${{ github.sha }}
