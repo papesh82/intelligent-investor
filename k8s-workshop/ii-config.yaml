@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: ii-config
+
+data:
+  GREETING: "Hello from the SCE DevOps Workshop"
+  VERSION: "v2.0"

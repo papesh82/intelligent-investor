@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: ii-backend
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: ii-backend
+
+  template:
+    metadata:
+      labels:
+        app: ii-backend
+
+    spec:
+      containers:
+      - name: ii-backend
+        image: hashicorp/http-echo:1.0
+
+        args:
+        - "-listen=:5678"
+        - "-text=$(GREETING) [$(VERSION)]"
+
+        ports:
+        - containerPort: 5678
+
+        env:
+        - name: GREETING
+          valueFrom:
+            configMapKeyRef:
+              name: ii-config
+              key: GREETING
+
+        - name: VERSION
+          valueFrom:
+            configMapKeyRef:
+              name: ii-config
+              key: VERSION
+
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: DB_PASSWORD
+
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 5678
+          initialDelaySeconds: 3
+          periodSeconds: 5
+
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 5678
+          initialDelaySeconds: 1
+          periodSeconds: 3
