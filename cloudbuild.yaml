@@ -1,0 +1,46 @@
+steps:
+  # 1. Build and Push the Backend image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', '[REGION]-docker.pkg.dev/[PROJECT_ID]/[REPO_NAME]/backend:latest', './backend']
+  
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', '[REGION]-docker.pkg.dev/[PROJECT_ID]/[REPO_NAME]/backend:latest']
+
+  # 2. Build and Push the Frontend image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', '[REGION]-docker.pkg.dev/[PROJECT_ID]/[REPO_NAME]/frontend:latest', './frontend']
+    # Note: Ensure your frontend Dockerfile copies your local ./frontend files into /usr/share/nginx/html
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', '[REGION]-docker.pkg.dev/[PROJECT_ID]/[REPO_NAME]/frontend:latest']
+
+  # 3. Deploy Backend to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'backend-service'
+      - '--image'
+      - '[REGION]-docker.pkg.dev/[PROJECT_ID]/[REPO_NAME]/backend:latest'
+      - '--region'
+      - '[REGION]'
+      - '--update-env-vars'
+      - 'DB_HOST=[CLOUD_SQL_IP],DB_USER=postgres,DB_PASSWORD=postgres'
+
+  # 4. Deploy Frontend to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'frontend-service'
+      - '--image'
+      - '[REGION]-docker.pkg.dev/[PROJECT_ID]/[REPO_NAME]/frontend:latest'
+      - '--region'
+      - '[REGION]'
+      - '--allow-unauthenticated'
+
+images:
+  - '[REGION]-docker.pkg.dev/[PROJECT_ID]/[REPO_NAME]/backend:latest'
+  - '[REGION]-docker.pkg.dev/[PROJECT_ID]/[REPO_NAME]/frontend:latest'
