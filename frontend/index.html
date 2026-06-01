@@ -1,21 +1,67 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Intelligent Investor</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <h1>Intelligent Investor</h1>
+  <main class="container">
+    <section class="hero">
+      <h1>Intelligent Investor</h1>
+      <p>Understand your monthly cash flow and visualize long-term investment growth.</p>
+    </section>
 
-  <label>Gross Salary (₪):</label>
-  <input id="salary" type="number" value="10000" />
+    <section class="card form-card">
+      <h2>Financial Profile</h2>
 
-  <label>Years:</label>
-  <input id="years" type="number" value="10" />
+      <label>Name</label>
+      <input id="name" type="text" placeholder="Enter your name" />
 
-  <button onclick="calculate()">Calculate</button>
+      <label>Gross Salary (₪)</label>
+      <input id="grossSalary" type="number" value="15000" />
 
-  <pre id="output"></pre>
+      <label>Bank Net (₪)</label>
+      <input id="bankNet" type="number" value="10000" />
+
+      <label>Profile ID to Load</label>
+      <input id="profileId" type="number" placeholder="Example: 1" />
+
+      <div class="buttons">
+        <button onclick="calculate()">Calculate</button>
+        <button onclick="saveProfile()" class="secondary">Save Profile</button>
+        <button onclick="loadProfile()" class="secondary">Load Profile</button>
+      </div>
+
+      <p id="message"></p>
+    </section>
+
+    <section class="grid" id="buckets">
+      <div class="bucket">
+        <span>Fixed Costs</span>
+        <strong id="fixedCosts">₪0</strong>
+      </div>
+      <div class="bucket">
+        <span>Savings Goals</span>
+        <strong id="savingsGoals">₪0</strong>
+      </div>
+      <div class="bucket">
+        <span>Active Investments</span>
+        <strong id="activeInvestments">₪0</strong>
+      </div>
+      <div class="bucket">
+        <span>Guilt-Free Spending</span>
+        <strong id="guiltFreeSpending">₪0</strong>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <h2>15-Year Investment Projection</h2>
+      <canvas id="projectionChart"></canvas>
+    </section>
+  </main>
 
   <script src="app.js"></script>
 </body>
