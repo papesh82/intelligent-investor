@@ -1,0 +1,24 @@
+{
+  "name": "intelligent-investor",
+  "version": "1.0.0",
+  "description": "The Intelligent Investor Platform is a full-stack personal finance application developed as the final project for the **Introduction to DevOps** course.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/papesh82/intelligent-investor.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/papesh82/intelligent-investor/issues"
+  },
+  "homepage": "https://github.com/papesh82/intelligent-investor#readme",
+  "devDependencies": {
+    "cypress": "^15.16.0"
+  }
+}

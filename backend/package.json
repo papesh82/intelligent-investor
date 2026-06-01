@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "type": "commonjs",
   "main": "index.js",
-  "scripts": {
-    "start": "node src/app.js",
-    "dev": "nodemon src/app.js",
-    "test": "jest --runInBand --forceExit",
-    "test:unit": "jest tests/unit",
-    "test:integration": "jest tests/integration"
-  },
+ "scripts": {
+  "start": "node src/app.js",
+  "dev": "nodemon src/app.js",
+  "test": "jest --runInBand --forceExit",
+  "test:unit": "jest tests/unit",
+  "test:integration": "jest tests/integration",
+  "test:frontend": "jest --rootDir .. --testMatch \"<rootDir>/frontend/tests/**/*.test.js\"" },
   "jest": {
     "testEnvironment": "node",
     "testTimeout": 15000
