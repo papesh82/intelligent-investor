@@ -4,8 +4,9 @@
   "description": "The Intelligent Investor Platform is a full-stack personal finance application developed as the final project for the **Introduction to DevOps** course.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "cypress": "cypress run",
+  "cypress:open": "cypress open"
+},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/papesh82/intelligent-investor.git"
